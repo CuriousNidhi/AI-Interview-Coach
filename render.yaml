@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ai-smart-interview-coach
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "streamlit run app.py --server.port $PORT --server.headless=true"
+    plan: free
+services:
+  - type: web
+    name: ai-smart-interview-coach
+    env: docker
+    autoDeploy: true
+    plan: starter
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+
